@@ -24,3 +24,16 @@ Ouvrez PowerShell dans le dossier `octet`.
 dotnet run --project .\Octet.csproj
 dotnet publish .\Octet.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:EnableSingleFileAnalyzer=false -p:DebugType=none -o .\bin\portable
 ```
+
+## Tests
+
+L’analyse du disque et les textes (`Storage.cs`) sont testés sans interface, sous Windows comme sous Linux :
+
+```powershell
+dotnet test .\tests\Octet.Tests
+```
+
+Ils vérifient notamment les totaux de taille et de fichiers d’un dossier à l’autre, le tri, les liens
+symboliques ignorés, l’annulation, la recherche sans accents et l’affichage des tailles (« 1 Mo » et jamais
+« 1000 Ko »). À chaque envoi sur GitHub, la CI lance ces tests puis compile l’exécutable portable
+(artefact `Octet-win-x64`).
