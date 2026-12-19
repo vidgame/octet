@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Tests et exécutable portable
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Tests
+        run: dotnet test tests/Octet.Tests --nologo
+      - name: Compilation de l'application WPF
+        run: dotnet build Octet.csproj -c Release --nologo
+      - name: Exécutable portable
+        run: >
+          dotnet publish Octet.csproj -c Release -r win-x64 --self-contained false
+          -p:PublishSingleFile=true -p:EnableSingleFileAnalyzer=false -p:DebugType=none -o bin/portable
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Octet-win-x64
+          path: bin/portable/Octet.exe
+          if-no-files-found: error

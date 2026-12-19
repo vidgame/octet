@@ -49,7 +49,8 @@ internal static class StorageText
     {
         var value = (double)bytes;
         var unit = 0;
-        while (value >= 1000 && unit < Units.Length - 1)
+        // Arrondi compris : 999 950 octets s'affichent « 1 Mo », pas « 1000 Ko ».
+        while (unit < Units.Length - 1 && (value >= 1000 || (unit > 0 && Math.Round(value, 1) >= 1000)))
         {
             value /= 1000;
             unit++;

@@ -11,5 +11,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Octet.ico" />
+    <!-- Le projet de tests a son propre .csproj : ses fichiers ne font pas partie de l'application. -->
+    <Compile Remove="tests/**" />
+    <None Remove="tests/**" />
+    <Page Remove="tests/**" />
   </ItemGroup>
 </Project>
